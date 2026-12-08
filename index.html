@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c32" />
+    <title>Dickson | Vận hành giao nhận</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b3029;
+        --muted: #78847e;
+        --line: #e8ece8;
+        --paper: #f7f8f5;
+        --white: #fff;
+        --forest: #183c32;
+        --forest-soft: #244b3f;
+        --lime: #d7f284;
+        --blue: #477fd1;
+        --blue-soft: #eaf1fc;
+        --coral: #d96f50;
+        --coral-soft: #fff0e9;
+        --green: #2f8967;
+        --green-soft: #e8f5ed;
+        --amber: #a76b1d;
+        --amber-soft: #fff4dc;
+        --shadow: 0 16px 45px rgba(32, 54, 43, 0.08);
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        padding: 27px 16px 18px;
+        background: var(--forest);
+        color: #f5f8ee;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 11px 33px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 12px 12px 12px 4px;
+        background: var(--lime);
+        color: var(--forest);
+        font:
+          700 20px "Space Grotesk",
+          sans-serif;
+        transform: rotate(-4deg);
+      }
+      .brand-name {
+        font:
+          700 21px "Space Grotesk",
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .brand-caption {
+        margin-top: 1px;
+        color: #a9beb2;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .nav-label {
+        padding: 0 12px 10px;
+        color: #93aa9e;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .nav-group {
+        display: grid;
+        gap: 4px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 43px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #c1d0c8;
+        text-align: left;
+        font-size: 13px;
+        transition:
+          background 0.18s ease,
+          color 0.18s ease;
+      }
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--lime);
+        color: var(--forest);
+        font-weight: 700;
+      }
+      .nav-icon {
+        display: inline-grid;
+        width: 19px;
+        place-items: center;
+        font-size: 16px;
+      }
+      .nav-count {
+        margin-left: auto;
+        padding: 2px 7px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        font-size: 10px;
+      }
+      .nav-item.active .nav-count {
+        background: rgba(24, 60, 50, 0.12);
+      }
+      .sidebar-bottom {
+        margin-top: auto;
+      }
+      .branch-card {
+        margin: 0 4px 17px;
+        padding: 13px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+      .branch-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .online-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 0 3px rgba(215, 242, 132, 0.12);
+      }
+      .branch-sub {
+        margin: 7px 0 0 14px;
+        color: #a9beb2;
+        font-size: 10px;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 9px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .avatar {
+        display: grid;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 50%;
+        background: #e9b08c;
+        color: #3c382f;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .profile-name {
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .profile-role {
+        margin-top: 2px;
+        color: #a9beb2;
+        font-size: 10px;
+      }
+      .main {
+        min-width: 0;
+      }
+      .topbar {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+        padding: 0 34px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+      }
+      .crumb {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .crumb strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .search-wrap {
+        position: relative;
+      }
+      .search-control {
+        position: relative;
+      }
+      .search-results {
+        position: absolute;
+        z-index: 8;
+        top: calc(100% + 8px);
+        right: 0;
+        width: min(340px, calc(100vw - 32px));
+        max-height: min(390px, 70vh);
+        overflow-y: auto;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .search-result {
+        display: grid;
+        width: 100%;
+        gap: 5px;
+        padding: 10px;
+        border: 0;
+        border-radius: 6px;
+        background: #fff;
+        text-align: left;
+      }
+      .search-result:hover,
+      .search-result:focus-visible {
+        outline: none;
+        background: #f3f7ef;
+      }
+      .search-result-top,
+      .search-result-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .search-result-id {
+        color: var(--forest);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .search-result-people,
+      .search-empty {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .search-empty {
+        padding: 13px 10px;
+      }
+      .search-wrap input {
+        width: 215px;
+        height: 36px;
+        padding: 0 12px 0 35px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        outline: none;
+        background: #fbfcfa;
+        font-size: 11px;
+      }
+      .search-wrap input:focus,
+      .field:focus,
+      .select:focus {
+        border-color: #9db996;
+        box-shadow: 0 0 0 3px rgba(67, 129, 91, 0.1);
+      }
+      .search-symbol {
+        position: absolute;
+        top: 8px;
+        left: 12px;
+        color: #87958d;
+        font-size: 15px;
+      }
+      .icon-button {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .icon-button:hover {
+        background: #f3f6f1;
+      }
+      .page {
+        width: min(1470px, 100%);
+        margin: 0 auto;
+        padding: 27px 34px 42px;
+      }
+      .page-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 21px;
+      }
+      .eyebrow {
+        margin-bottom: 7px;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font:
+          600 26px "Space Grotesk",
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .page-desc {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 37px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: var(--forest);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        transition:
+          transform 0.16s ease,
+          background 0.16s ease;
+      }
+      .button:hover {
+        background: #245442;
+        transform: translateY(-1px);
+      }
+      .button.secondary {
+        border-color: var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+      .button.secondary:hover {
+        background: #f7f9f5;
+      }
+      .button.lime {
+        background: var(--lime);
+        color: var(--forest);
+      }
+      .button.lime:hover {
+        background: #c9eb6e;
+      }
+      .button.danger {
+        background: #b94f3c;
+      }
+      .button.small {
+        min-height: 30px;
+        padding: 0 10px;
+        font-size: 10px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 250px;
+        min-height: 190px;
+        margin-bottom: 19px;
+        border-radius: 10px;
+        background: var(--forest);
+        color: #fff;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        padding: 25px 28px;
+      }
+      .hero-kicker {
+        color: var(--lime);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .hero h2 {
+        max-width: 520px;
+        margin: 9px 0 7px;
+        font:
+          600 23px "Space Grotesk",
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .hero p {
+        max-width: 470px;
+        margin: 0;
+        color: #cfdbd4;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+      .hero .button {
+        margin-top: 16px;
+      }
+      .hero-image {
+        position: relative;
+        min-height: 190px;
+        background: #315347;
+      }
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.77;
+      }
+      .hero-image::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0 auto 0 -70px;
+        width: 150px;
+        background: linear-gradient(90deg, var(--forest), transparent);
+        content: "";
+      }
+      .hero-tag {
+        position: absolute;
+        z-index: 2;
+        right: 15px;
+        bottom: 14px;
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.27);
+        border-radius: 5px;
+        background: rgba(24, 60, 50, 0.82);
+        color: white;
+        font-size: 9px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+      .stat {
+        min-width: 0;
+        padding: 15px 16px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+      .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .stat-icon {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 7px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 14px;
+      }
+      .stat:nth-child(2) .stat-icon {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .stat:nth-child(3) .stat-icon {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .stat:nth-child(4) .stat-icon {
+        background: var(--coral-soft);
+        color: var(--coral);
+      }
+      .stat-value {
+        margin-top: 13px;
+        font:
+          600 24px "Space Grotesk",
+          sans-serif;
+      }
+      .stat-foot {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .stat-foot strong {
+        color: var(--green);
+        font-weight: 700;
+      }
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.58fr) minmax(255px, 0.82fr);
+        gap: 15px;
+      }
+      .panel {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 17px;
+        border-bottom: 1px solid var(--line);
+      }
+      .panel-title {
+        margin: 0;
+        font:
+          600 14px "Space Grotesk",
+          sans-serif;
+      }
+      .panel-subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .text-link {
+        border: 0;
+        background: none;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .activity {
+        padding: 4px 17px 7px;
+      }
+      .activity-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 59px;
+        border-bottom: 1px solid #f0f2ef;
+      }
+      .activity-row:last-child {
+        border-bottom: 0;
+      }
+      .activity-symbol {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border-radius: 8px;
+        background: #f0f5e8;
+        color: var(--green);
+        font-size: 13px;
+      }
+      .activity-name {
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 10px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .activity-detail {
+        overflow: hidden;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .activity-time {
+        color: #9aa49e;
+        font-size: 9px;
+        white-space: nowrap;
+      }
+      .route-panel {
+        overflow: hidden;
+      }
+      .route-art {
+        position: relative;
+        overflow: hidden;
+        height: 180px;
+        background-color: #eef2e9;
+        background-image:
+          linear-gradient(
+            32deg,
+            transparent 46%,
+            rgba(255, 255, 255, 0.88) 47%,
+            rgba(255, 255, 255, 0.88) 49%,
+            transparent 50%
+          ),
+          linear-gradient(
+            123deg,
+            transparent 37%,
+            rgba(255, 255, 255, 0.8) 38%,
+            rgba(255, 255, 255, 0.8) 40%,
+            transparent 41%
+          ),
+          linear-gradient(
+            77deg,
+            transparent 72%,
+            rgba(255, 255, 255, 0.92) 73%,
+            rgba(255, 255, 255, 0.92) 75%,
+            transparent 76%
+          ),
+          repeating-linear-gradient(
+            0deg,
+            transparent 0 31px,
+            rgba(201, 211, 194, 0.35) 32px 33px
+          );
+      }
+      .route-art::before,
+      .route-art::after {
+        position: absolute;
+        border: 1px solid #cbd9c5;
+        border-radius: 50%;
+        content: "";
+        transform: rotate(-22deg);
+      }
+      .route-art::before {
+        top: 45px;
+        left: 25px;
+        width: 270px;
+        height: 110px;
+      }
+      .route-art::after {
+        top: 9px;
+        left: 106px;
+        width: 154px;
+        height: 185px;
+      }
+      .route-line {
+        position: absolute;
+        z-index: 1;
+        top: 94px;
+        left: 18%;
+        width: 67%;
+        height: 2px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--green) 0 6px,
+          transparent 6px 10px
+        );
+        transform: rotate(-13deg);
+      }
+      .route-pin {
+        position: absolute;
+        z-index: 2;
+        display: grid;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border: 2px solid white;
+        border-radius: 50% 50% 50% 4px;
+        background: var(--forest);
+        color: white;
+        box-shadow: 0 3px 8px #183c3240;
+        font-size: 9px;
+        transform: rotate(-45deg);
+      }
+      .route-pin span {
+        transform: rotate(45deg);
+      }
+      .pin-a {
+        top: 106px;
+        left: 17%;
+      }
+      .pin-b {
+        top: 74px;
+        left: 48%;
+        background: var(--coral);
+      }
+      .pin-c {
+        top: 55px;
+        right: 16%;
+        background: var(--blue);
+      }
+      .route-legend {
+        display: grid;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .legend-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .legend-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .legend-row:nth-child(2) .legend-dot {
+        background: var(--coral);
+      }
+      .legend-row:nth-child(3) .legend-dot {
+        background: var(--blue);
+      }
+      .table-panel {
+        overflow: hidden;
+      }
+      .table-tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .select {
+        min-height: 32px;
+        padding: 0 27px 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        outline: 0;
+        background: #fff;
+        color: var(--ink);
+        font-size: 10px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+      }
+      th {
+        padding: 11px 15px;
+        background: #fbfcfa;
+        color: #87928c;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      td {
+        padding: 13px 15px;
+        border-top: 1px solid #eff1ee;
+        color: #53625a;
+        font-size: 10px;
+      }
+      tbody tr {
+        transition: background 0.15s ease;
+      }
+      tbody tr:hover {
+        background: #fbfcf8;
+      }
+      .order-id {
+        border: 0;
+        background: none;
+        color: var(--forest);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .customer {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .sub-cell {
+        margin-top: 3px;
+        color: #98a19b;
+        font-size: 9px;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 8px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .status::before {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        content: "";
+      }
+      .status.wait {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .status.moving {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .status.done {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+      .status.issue {
+        background: var(--coral-soft);
+        color: var(--coral);
+      }
+      .status.neutral {
+        background: #eff1ef;
+        color: #737d77;
+      }
+      .table-empty {
+        padding: 34px 20px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 11px;
+      }
+      .mobile-nav-toggle {
+        display: none;
+      }
+      .toast {
+        position: fixed;
+        z-index: 20;
+        right: 24px;
+        bottom: 24px;
+        max-width: min(360px, calc(100vw - 32px));
+        padding: 13px 16px;
+        border-radius: 7px;
+        background: var(--forest);
+        color: white;
+        box-shadow: var(--shadow);
+        font-size: 11px;
+        animation: toast-in 0.22s ease-out;
+      }
+      @keyframes toast-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .modal-backdrop {
+        position: fixed;
+        z-index: 15;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(18, 37, 29, 0.46);
+        backdrop-filter: blur(3px);
+      }
+      .modal {
+        overflow: auto;
+        width: min(590px, 100%);
+        max-height: min(90vh, 760px);
+        padding: 22px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: var(--shadow);
+        animation: modal-in 0.2s ease-out;
+      }
+      @keyframes modal-in {
+        from {
+          opacity: 0;
+          transform: translateY(7px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+      .modal h2 {
+        margin: 0;
+        font:
+          600 19px "Space Grotesk",
+          sans-serif;
+      }
+      .modal-desc {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .close-button {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: white;
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .form-field {
+        display: grid;
+        gap: 6px;
+      }
+      .form-field.full {
+        grid-column: 1 / -1;
+      }
+      .form-field label {
+        color: #53625a;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .field {
+        width: 100%;
+        min-height: 37px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        outline: none;
+        background: white;
+        color: var(--ink);
+        font-size: 11px;
+      }
+      textarea.field {
+        min-height: 68px;
+        resize: vertical;
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 19px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 7px;
+        background: #f7f9f6;
+      }
+      .detail-label {
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .detail-value {
+        margin-top: 4px;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .timeline {
+        margin: 18px 0 0 6px;
+        padding-left: 18px;
+        border-left: 1px solid #dfe7dd;
+      }
+      .timeline-item {
+        position: relative;
+        padding: 0 0 15px 5px;
+      }
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      .timeline-item::before {
+        position: absolute;
+        top: 3px;
+        left: -24px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid white;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 0 1px #8fb19b;
+        content: "";
+      }
+      .timeline-title {
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .timeline-meta {
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .track-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+        gap: 17px;
+      }
+      .track-search {
+        display: flex;
+        gap: 8px;
+      }
+      .track-result {
+        margin-top: 18px;
+      }
+      .track-hero {
+        padding: 17px;
+        border-radius: 8px;
+        background: var(--forest);
+        color: white;
+      }
+      .track-hero .status {
+        margin-top: 13px;
+      }
+      .track-hero .status.moving {
+        background: rgba(255, 255, 255, 0.14);
+        color: #d5e5ff;
+      }
+      .track-hero .status.done {
+        background: rgba(215, 242, 132, 0.15);
+        color: var(--lime);
+      }
+      .track-code {
+        color: #bfd0c5;
+        font-size: 10px;
+      }
+      .track-hero h2 {
+        margin: 8px 0 0;
+        font:
+          600 21px "Space Grotesk",
+          sans-serif;
+      }
+      .track-privacy {
+        margin-top: 13px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      .notice {
+        margin-top: 12px;
+        padding: 11px 12px;
+        border-radius: 6px;
+        background: #f4f6f2;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.55;
+      }
+      @media (max-width: 1040px) {
+        .shell {
+          grid-template-columns: 220px minmax(0, 1fr);
+        }
+        .page {
+          padding-right: 22px;
+          padding-left: 22px;
+        }
+        .topbar {
+          padding-right: 22px;
+          padding-left: 22px;
+        }
+        .dashboard-grid {
+          grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.75fr);
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr) 190px;
+        }
+      }
+      @media (max-width: 760px) {
+        .shell {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          z-index: 12;
+          top: 0;
+          left: 0;
+          width: 254px;
+          transform: translateX(-105%);
+          transition: transform 0.22s ease;
+          box-shadow: var(--shadow);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-nav-toggle {
+          display: grid;
+        }
+        .topbar {
+          min-height: 60px;
+          padding: 0 15px;
+        }
+        .top-actions {
+          gap: 7px;
+        }
+        .search-wrap input {
+          width: min(39vw, 190px);
+        }
+        .topbar .icon-button.notification {
+          display: none;
+        }
+        .page {
+          padding: 22px 15px 35px;
+        }
+        .page-heading {
+          align-items: flex-start;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr) 120px;
+          min-height: 182px;
+        }
+        .hero-copy {
+          padding: 20px 17px;
+        }
+        .hero h2 {
+          font-size: 19px;
+        }
+        .hero-image {
+          min-height: 182px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .stat {
+          padding: 12px;
+        }
+        .stat-value {
+          font-size: 21px;
+        }
+        .dashboard-grid,
+        .track-layout {
+          grid-template-columns: 1fr;
+        }
+        .route-art {
+          height: 165px;
+        }
+        .page-heading .button {
+          flex: 0 0 auto;
+        }
+      }
+      @media (max-width: 470px) {
+        .crumb {
+          font-size: 10px;
+        }
+        .search-wrap input {
+          width: 38vw;
+          min-width: 115px;
+        }
+        .page-heading {
+          gap: 9px;
+        }
+        .page-heading .button {
+          min-height: 34px;
+          padding: 0 9px;
+          font-size: 10px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-copy {
+          padding: 18px;
+        }
+        .hero-image {
+          display: none;
+        }
+        .hero p {
+          max-width: 350px;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stat-top {
+          font-size: 9px;
+        }
+        .stat-icon {
+          width: 25px;
+          height: 25px;
+        }
+        .form-grid,
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-field.full {
+          grid-column: auto;
+        }
+        .panel-head {
+          padding: 13px;
+        }
+        .activity {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+        .activity-time {
+          display: none;
+        }
+        .table-tools .select {
+          max-width: 116px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <a
+          class="brand"
+          href="#"
+          data-view="overview"
+          aria-label="Dickson, tổng quan"
+        >
+          <span class="brand-mark">D</span
+          ><span
+            ><span class="brand-name">dickson</span
+            ><span class="brand-caption">delivery network</span></span
+          >
+        </a>
+        <div class="nav-label">Vận hành</div>
+        <nav class="nav-group" aria-label="Điều hướng chính">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">◫</span>Tổng quan
+          </button>
+          <button class="nav-item" data-view="orders">
+            <span class="nav-icon">▤</span>Đơn hàng<span
+              class="nav-count"
+              id="nav-order-count"
+              >08</span
+            >
+          </button>
+          <button class="nav-item" data-view="intake">
+            <span class="nav-icon">↓</span>Tiếp nhận
+          </button>
+          <button class="nav-item" data-view="dispatch">
+            <span class="nav-icon">⌁</span>Điều phối
+          </button>
+          <button class="nav-item" data-view="tasks">
+            <span class="nav-icon">▣</span>Nhiệm vụ của tôi
+          </button>
+          <button class="nav-item" data-view="delivery">
+            <span class="nav-icon">↗</span>Giao hàng
+          </button>
+          <button class="nav-item" data-view="returns">
+            <span class="nav-icon">↩</span>Hàng hoàn
+          </button>
+          <button class="nav-item" data-view="finance">
+            <span class="nav-icon">◉</span>Đối soát COD
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="nav-label">Khách hàng</div>
+          <button class="nav-item" data-view="tracking">
+            <span class="nav-icon">⌕</span>Tra cứu công khai
+          </button>
+          <div class="branch-card">
+            <div class="branch-title">
+              <span class="online-dot"></span>Hệ thống đang hoạt động
+            </div>
+            <div class="branch-sub">Bưu cục Cầu Giấy · Hà Nội</div>
+          </div>
+          <div class="profile">
+            <div class="avatar">MA</div>
+            <div>
+              <div class="profile-name">Minh Anh</div>
+              <div class="profile-role">Điều phối viên</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div class="top-actions">
+            <button
+              class="icon-button mobile-nav-toggle"
+              id="menu-toggle"
+              aria-label="Mở menu"
+            >
+              ☰
+            </button>
+            <div class="crumb">
+              Dickson <span aria-hidden="true">/</span>
+              <strong id="crumb-title">Tổng quan</strong>
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="search-control">
+              <label class="search-wrap"
+                ><span class="search-symbol">⌕</span
+                ><input
+                  id="global-search"
+                  type="search"
+                  placeholder="Tìm mã đơn hàng..."
+                  aria-label="Tìm mã đơn hàng"
+                  aria-controls="global-search-results"
+                  aria-expanded="false"
+              /></label>
+              <div
+                id="global-search-results"
+                class="search-results"
+                role="region"
+                aria-label="Kết quả tra cứu"
+                hidden
+              ></div>
+            </div>
+            <button
+              class="icon-button notification"
+              aria-label="Thông báo"
+              title="Thông báo"
+            >
+              ♧
+            </button>
+          </div>
+        </header>
+        <div id="app" class="page"></div>
+      </main>
+    </div>
+    <div id="overlay-root"></div>
+    <script>
+      const seedOrders = [
+        {
+          id: "DK-20261207-0842",
+          sender: "Nguyễn Hà Linh",
+          receiver: "Trần Minh Khoa",
+          phone: "09•• •• 4821",
+          origin: "Cầu Giấy",
+          destination: "Đống Đa",
+          status: "Đang giao",
+          amount: 1250000,
+          fee: 32000,
+          cod: 1250000,
+          driver: "Lê Quốc Bảo",
+          created: "07/12/2026 09:42",
+          events: [
+            {
+              title: "Đang giao đến người nhận",
+              place: "Bưu cục Đống Đa",
+              time: "07/12/2026 · 10:28",
+            },
+            {
+              title: "Đã tiếp nhận kiện",
+              place: "Bưu cục Cầu Giấy",
+              time: "07/12/2026 · 09:56",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0839",
+          sender: "Đỗ Quang Huy",
+          receiver: "Lê Thu Trang",
+          phone: "09•• •• 1940",
+          origin: "Ba Đình",
+          destination: "Hai Bà Trưng",
+          status: "Chờ tiếp nhận",
+          amount: 0,
+          fee: 28000,
+          cod: 680000,
+          driver: "—",
+          created: "07/12/2026 09:18",
+          events: [
+            {
+              title: "Đơn hàng đã được tạo",
+              place: "Trực tuyến",
+              time: "07/12/2026 · 09:18",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0834",
+          sender: "Phạm Ngọc Anh",
+          receiver: "Vũ Đức Long",
+          phone: "09•• •• 6257",
+          origin: "Cầu Giấy",
+          destination: "Long Biên",
+          status: "Chờ giao",
+          amount: 0,
+          fee: 35000,
+          cod: 0,
+          driver: "Nguyễn Văn Nam",
+          created: "07/12/2026 08:54",
+          events: [
+            {
+              title: "Kiện đã đến bưu cục đích",
+              place: "Bưu cục Long Biên",
+              time: "07/12/2026 · 10:12",
+            },
+            {
+              title: "Đã bàn giao cho tài xế",
+              place: "Bưu cục Cầu Giấy",
+              time: "07/12/2026 · 09:30",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0828",
+          sender: "Trần Thị Hương",
+          receiver: "Đặng Gia Bảo",
+          phone: "09•• •• 8504",
+          origin: "Đống Đa",
+          destination: "Tây Hồ",
+          status: "Giao thành công",
+          amount: 430000,
+          fee: 30000,
+          cod: 430000,
+          driver: "Lê Quốc Bảo",
+          created: "07/12/2026 08:35",
+          events: [
+            {
+              title: "Giao hàng thành công",
+              place: "Tây Hồ",
+              time: "07/12/2026 · 10:06",
+            },
+            {
+              title: "Đang giao đến người nhận",
+              place: "Bưu cục Tây Hồ",
+              time: "07/12/2026 · 09:44",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0816",
+          sender: "Bùi Khánh Vy",
+          receiver: "Nguyễn Đức Thành",
+          phone: "09•• •• 3351",
+          origin: "Ba Đình",
+          destination: "Cầu Giấy",
+          status: "Đang trung chuyển",
+          amount: 0,
+          fee: 42000,
+          cod: 2100000,
+          driver: "Đỗ Mạnh Cường",
+          created: "07/12/2026 08:12",
+          events: [
+            {
+              title: "Đang trung chuyển đến Cầu Giấy",
+              place: "Hub Hà Nội",
+              time: "07/12/2026 · 10:20",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0809",
+          sender: "Hoàng Anh Tuấn",
+          receiver: "Phan Mai Chi",
+          phone: "09•• •• 7426",
+          origin: "Cầu Giấy",
+          destination: "Ba Đình",
+          status: "Giao thất bại",
+          amount: 0,
+          fee: 30000,
+          cod: 950000,
+          driver: "Nguyễn Văn Nam",
+          created: "07/12/2026 07:54",
+          events: [
+            {
+              title: "Giao hàng chưa thành công",
+              place: "Ba Đình",
+              time: "07/12/2026 · 10:15",
+            },
+            {
+              title: "Không liên hệ được người nhận",
+              place: "Ba Đình",
+              time: "07/12/2026 · 10:15",
+            },
+          ],
+        },
+        {
+          id: "DK-20261207-0802",
+          sender: "Lý Thu Hà",
+          receiver: "Đinh Minh Đức",
+          phone: "09•• •• 5289",
+          origin: "Đống Đa",
+          destination: "Nam Từ Liêm",
+          status: "Đã tiếp nhận",
+          amount: 28000,
+          fee: 28000,
+          cod: 0,
+          driver: "—",
+          created: "07/12/2026 07:32",
+          events: [
+            {
+              title: "Đã tiếp nhận kiện",
+              place: "Bưu cục Đống Đa",
+              time: "07/12/2026 · 08:01",
+            },
+          ],
+        },
+        {
+          id: "DK-20261206-0794",
+          sender: "Nguyễn Bảo Châu",
+          receiver: "Trịnh Khánh Linh",
+          phone: "09•• •• 6632",
+          origin: "Cầu Giấy",
+          destination: "Thanh Xuân",
+          status: "Chờ hoàn",
+          amount: 0,
+          fee: 32000,
+          cod: 520000,
+          driver: "—",
+          created: "06/12/2026 16:42",
+          events: [
+            {
+              title: "Chờ tổ chức hoàn hàng",
+              place: "Bưu cục Thanh Xuân",
+              time: "07/12/2026 · 08:40",
+            },
+          ],
+        },
+      ];
+      let orders = loadOrders();
+      let currentView = "overview";
+      let toastTimer;
+      const viewTitles = {
+        overview: "Tổng quan",
+        orders: "Đơn hàng",
+        intake: "Tiếp nhận kiện",
+        dispatch: "Điều phối",
+        tasks: "Nhiệm vụ của tôi",
+        delivery: "Giao hàng",
+        returns: "Hàng hoàn",
+        finance: "Đối soát COD",
+        tracking: "Tra cứu công khai",
+      };
+      const statusClass = {
+        "Chờ tiếp nhận": "wait",
+        "Chờ giao": "wait",
+        "Chờ hoàn": "wait",
+        "Đã tiếp nhận": "moving",
+        "Đang trung chuyển": "moving",
+        "Đang giao": "moving",
+        "Đang hoàn": "moving",
+        "Giao thành công": "done",
+        "Đã hoàn": "done",
+        "Giao thất bại": "issue",
+        "Đã hủy": "neutral",
+      };
+      const vnd = (value) =>
+        new Intl.NumberFormat("vi-VN").format(value || 0) + " ₫";
+      function loadOrders() {
+        try {
+          return (
+            JSON.parse(localStorage.getItem("dickson-demo-orders")) ||
+            seedOrders.map((order) => ({ ...order, events: [...order.events] }))
+          );
+        } catch {
+          return seedOrders.map((order) => ({
+            ...order,
+            events: [...order.events],
+          }));
+        }
+      }
+      function persist() {
+        localStorage.setItem("dickson-demo-orders", JSON.stringify(orders));
+        document.getElementById("nav-order-count").textContent = String(
+          orders.length,
+        ).padStart(2, "0");
+      }
+      function esc(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+      function statusTag(status) {
+        return `<span class="status ${statusClass[status] || "neutral"}">${esc(status)}</span>`;
+      }
+      function filteredOrders(filter = "all", query = "") {
+        const q = query.trim().toLocaleLowerCase("vi");
+        return orders.filter(
+          (order) =>
+            (filter === "all" || order.status === filter) &&
+            (!q ||
+              [order.id, order.sender, order.receiver, order.driver].some(
+                (value) => String(value).toLocaleLowerCase("vi").includes(q),
+              )),
+        );
+      }
+      function renderSearchResults(query) {
+        const panel = document.getElementById("global-search-results");
+        const input = document.getElementById("global-search");
+        if (!panel || !input || currentView === "tracking" || !query.trim()) {
+          if (panel) panel.hidden = true;
+          if (input) input.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const matches = filteredOrders("all", query).slice(0, 6);
+        panel.innerHTML = matches.length
+          ? matches
+              .map(
+                (order) =>
+                  `<button class="search-result" type="button" data-action="detail" data-id="${esc(order.id)}"><span class="search-result-top"><span class="search-result-id">${esc(order.id)}</span>${statusTag(order.status)}</span><span class="search-result-bottom"><span class="search-result-people">${esc(order.sender)} → ${esc(order.receiver)}</span><span class="sub-cell">${esc(order.origin)} → ${esc(order.destination)}</span></span></button>`,
+              )
+              .join("")
+          : `<div class="search-empty">Không tìm thấy đơn hàng phù hợp.</div>`;
+        panel.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+      }
+      function tableRows(list) {
+        if (!list.length)
+          return `<tr><td colspan="6"><div class="table-empty">Chưa có đơn hàng phù hợp với bộ lọc.</div></td></tr>`;
+        return list
+          .map(
+            (order) =>
+              `<tr><td><button class="order-id" data-action="detail" data-id="${esc(order.id)}">${esc(order.id)}</button><div class="sub-cell">${esc(order.created)}</div></td><td><div class="customer">${esc(order.sender)}</div><div class="sub-cell">Gửi đến ${esc(order.receiver)}</div></td><td>${esc(order.origin)} <span aria-hidden="true">→</span> ${esc(order.destination)}</td><td>${statusTag(order.status)}</td><td>${esc(order.driver)}</td><td>${vnd(order.cod)}</td></tr>`,
+          )
+          .join("");
+      }
+      function tablePanel(list, options = {}) {
+        const filter = options.filter || "all";
+        const title = options.title || "Đơn hàng gần đây";
+        const compact = options.compact;
+        return `<section class="panel table-panel"><div class="panel-head"><div><h2 class="panel-title">${title}</h2><div class="panel-subtitle">${list.length} đơn hàng trong danh sách</div></div><div class="table-tools">${options.filters ? `<select class="select" id="status-filter" aria-label="Lọc trạng thái"><option value="all" ${filter === "all" ? "selected" : ""}>Tất cả trạng thái</option>${["Chờ tiếp nhận", "Đã tiếp nhận", "Đang trung chuyển", "Chờ giao", "Đang giao", "Giao thành công", "Giao thất bại", "Chờ hoàn", "Đã hoàn"].map((status) => `<option ${filter === status ? "selected" : ""}>${status}</option>`).join("")}</select>` : ""}${compact ? `<button class="text-link" data-view="orders">Xem tất cả →</button>` : ""}</div></div><div class="table-scroll"><table><thead><tr><th>Mã đơn</th><th>Người gửi / nhận</th><th>Hành trình</th><th>Trạng thái</th><th>Tài xế</th><th>COD</th></tr></thead><tbody>${tableRows(list)}</tbody></table></div></section>`;
+      }
+      function pageHeading(title, desc, button = "") {
+        return `<div class="page-heading"><div><div class="eyebrow">Dickson · Vận hành giao nhận</div><h1>${title}</h1><p class="page-desc">${desc}</p></div>${button}</div>`;
+      }
+      function overview() {
+        const delivered = orders.filter(
+          (order) => order.status === "Giao thành công",
+        ).length;
+        const active = orders.filter((order) =>
+          [
+            "Đang giao",
+            "Đang trung chuyển",
+            "Đã tiếp nhận",
+            "Chờ giao",
+          ].includes(order.status),
+        ).length;
+        const needsAction = orders.filter((order) =>
+          ["Chờ tiếp nhận", "Giao thất bại", "Chờ hoàn"].includes(order.status),
+        ).length;
+        const outstanding = orders
+          .filter((order) => order.status === "Giao thành công")
+          .reduce((sum, order) => sum + order.cod, 0);
+        const recent = [...orders]
+          .sort((a, b) => b.created.localeCompare(a.created))
+          .slice(0, 5);
+        return `${pageHeading("Vận hành hôm nay", "Thứ Hai, 07 tháng 12, 2026 · Bưu cục Cầu Giấy", `<button class="button" data-action="new-order"><span>＋</span>Tạo đơn mới</button>`)}
+        <section class="hero"><div class="hero-copy"><div class="hero-kicker">Mạng lưới Dickson · Hà Nội</div><h2>Chuyển phát gọn gàng.<br>Hành trình luôn rõ ràng.</h2><p>Theo dõi kiện hàng từ lúc tiếp nhận đến khi giao tận tay. Mọi mốc cập nhật đều được ghi nhận theo đúng điểm khai thác.</p><button class="button lime" data-view="dispatch">Mở điều phối <span>↗</span></button></div><div class="hero-image"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Kho hàng và hoạt động logistics"><span class="hero-tag">Hub Hà Nội · đang hoạt động</span></div></section>
+        <section class="stats"><article class="stat"><div class="stat-top">Đơn trong hệ thống<span class="stat-icon">▤</span></div><div class="stat-value">${String(orders.length).padStart(2, "0")}</div><div class="stat-foot"><strong>+12%</strong> so với hôm qua</div></article><article class="stat"><div class="stat-top">Đang trên hành trình<span class="stat-icon">↗</span></div><div class="stat-value">${String(active).padStart(2, "0")}</div><div class="stat-foot">Qua hub và các bưu cục</div></article><article class="stat"><div class="stat-top">Chờ xử lý<span class="stat-icon">◷</span></div><div class="stat-value">${String(needsAction).padStart(2, "0")}</div><div class="stat-foot">Tiếp nhận, giao lại, hoàn</div></article><article class="stat"><div class="stat-top">Giao thành công<span class="stat-icon">✓</span></div><div class="stat-value">${String(delivered).padStart(2, "0")}</div><div class="stat-foot">COD ghi nhận ${vnd(outstanding)}</div></article></section>
+        <div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Hoạt động gần đây</h2><div class="panel-subtitle">Cập nhật mới nhất trong mạng lưới</div></div><button class="text-link" data-view="orders">Tất cả đơn →</button></div><div class="activity">${recent.map((order, i) => `<div class="activity-row"><div class="activity-symbol">${["↗", "↓", "✓", "⌁", "◷"][i]}</div><div><div class="activity-name">${esc(order.events[0]?.title || order.status)} · ${esc(order.id)}</div><div class="activity-detail">${esc(order.receiver)} · ${esc(order.destination)}</div></div><div class="activity-time">${esc((order.events[0]?.time || "").split("·")[1] || "09:30")}</div></div>`).join("")}</div></section><section class="panel route-panel"><div class="panel-head"><div><h2 class="panel-title">Mạng lưới Hà Nội</h2><div class="panel-subtitle">Điểm khai thác đang hoạt động</div></div><span class="online-dot" aria-label="Đang hoạt động"></span></div><div class="route-art" role="img" aria-label="Sơ đồ tuyến vận chuyển giữa các điểm khai thác"><span class="route-line"></span><span class="route-pin pin-a"><span>1</span></span><span class="route-pin pin-b"><span>H</span></span><span class="route-pin pin-c"><span>2</span></span></div><div class="route-legend"><div class="legend-row"><span class="legend-name"><span class="legend-dot"></span>Bưu cục Cầu Giấy</span><span>12 kiện</span></div><div class="legend-row"><span class="legend-name"><span class="legend-dot"></span>Hub Hà Nội</span><span>08 kiện</span></div><div class="legend-row"><span class="legend-name"><span class="legend-dot"></span>Bưu cục Đống Đa</span><span>09 kiện</span></div></div></section></div>
+        <div style="height:15px"></div>${tablePanel(recent, { compact: true })}`;
+      }
+      const pageConfig = {
+        orders: {
+          desc: "Tra cứu đơn theo mã, trạng thái và hành trình.",
+          filter: true,
+          title: "Tất cả đơn hàng",
+        },
+        intake: {
+          desc: "Kiểm tra đơn chờ tiếp nhận và xác nhận cước tại bưu cục.",
+          statuses: ["Chờ tiếp nhận"],
+          title: "Chờ tiếp nhận",
+        },
+        dispatch: {
+          desc: "Theo dõi kiện chờ giao và phân công tài xế theo nhiệm vụ.",
+          statuses: ["Đã tiếp nhận", "Đang trung chuyển", "Chờ giao"],
+          title: "Kiện cần điều phối",
+        },
+        tasks: {
+          desc: "Danh sách nhiệm vụ và kiện đang được phân công.",
+          statuses: ["Đang giao", "Chờ giao", "Đang trung chuyển"],
+          title: "Nhiệm vụ đang thực hiện",
+        },
+        delivery: {
+          desc: "Ghi kết quả giao hàng, COD thực thu và lý do giao chưa thành công.",
+          statuses: ["Đang giao", "Giao thất bại"],
+          title: "Đơn giao hàng",
+        },
+        returns: {
+          desc: "Theo dõi quyết định hoàn và tình trạng trả kiện về người gửi.",
+          statuses: ["Chờ hoàn", "Đang hoàn", "Đã hoàn"],
+          title: "Danh sách hàng hoàn",
+        },
+        finance: {
+          desc: "Đối chiếu khoản thu, khoản đã nộp và các khoản COD đủ điều kiện.",
+          statuses: ["Giao thành công", "Đã hoàn"],
+          title: "Khoản COD & đối soát",
+        },
+      };
+      function operationsPage(view) {
+        const config = pageConfig[view];
+        let list = orders;
+        if (config.statuses)
+          list = list.filter((order) => config.statuses.includes(order.status));
+        if (view === "orders")
+          list = filteredOrders(
+            document.getElementById("status-filter")?.value || "all",
+            document.getElementById("global-search")?.value || "",
+          );
+        const action =
+          view === "intake"
+            ? `<button class="button" data-action="intake">＋ Xác nhận tiếp nhận</button>`
+            : view === "dispatch"
+              ? `<button class="button" data-action="assign">＋ Phân công tài xế</button>`
+              : view === "orders"
+                ? `<button class="button" data-action="new-order">＋ Tạo đơn mới</button>`
+                : view === "delivery"
+                  ? `<button class="button" data-action="delivery">Ghi kết quả giao</button>`
+                  : view === "returns"
+                    ? `<button class="button" data-action="${orders.some((order) => order.status === "Đang hoàn") ? "complete-return" : "return"}">${orders.some((order) => order.status === "Đang hoàn") ? "Xác nhận đã hoàn" : "Tổ chức hoàn"}</button>`
+                    : view === "finance"
+                      ? `<div class="page-action-group"><button class="button secondary" data-action="reconcile">Đối chiếu khoản</button><button class="button" data-action="cod-batch">Lập bảng COD</button><button class="button" data-action="cod-payout">Ghi nhận trả COD</button></div>`
+                      : "";
+        return `${pageHeading(config.title, config.desc, action)}
+        <section class="stats"><article class="stat"><div class="stat-top">Đơn trong danh sách<span class="stat-icon">▤</span></div><div class="stat-value">${String(list.length).padStart(2, "0")}</div><div class="stat-foot">Theo dữ liệu vận hành hiện tại</div></article><article class="stat"><div class="stat-top">Tổng COD liên quan<span class="stat-icon">◉</span></div><div class="stat-value" style="font-size:20px">${vnd(list.reduce((sum, order) => sum + order.cod, 0))}</div><div class="stat-foot">Không bao gồm cước vận chuyển</div></article><article class="stat"><div class="stat-top">Cần xử lý<span class="stat-icon">◷</span></div><div class="stat-value">${String(list.filter((order) => ["Chờ tiếp nhận", "Giao thất bại", "Chờ hoàn"].includes(order.status)).length).padStart(2, "0")}</div><div class="stat-foot">Kiểm tra căn cứ trước khi xác nhận</div></article><article class="stat"><div class="stat-top">Bưu cục phụ trách<span class="stat-icon">⌖</span></div><div class="stat-value" style="font-size:18px">Cầu Giấy</div><div class="stat-foot">Mạng lưới Hà Nội</div></article></section>
+        ${tablePanel(list, { title: config.title, filters: view === "orders" })}<div class="notice">Bản trình diễn sử dụng dữ liệu mẫu trên trình duyệt. Mọi thay đổi được lưu cục bộ; đối soát, phân quyền và ghi nhận bằng chứng cần được xác thực ở máy chủ khi triển khai thật.</div>`;
+      }
+      function trackingPage() {
+        return `${pageHeading("Tra cứu hành trình", "Nhập mã đơn để xem trạng thái hiện tại và các mốc công khai.")}
+        <div class="track-layout"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Theo dõi kiện hàng</h2><div class="panel-subtitle">Không cần đăng nhập</div></div><span class="stat-icon">⌕</span></div><div style="padding:17px"><form class="track-search" id="track-form"><input class="field" id="track-code" placeholder="Ví dụ: DK-20261207-0842" aria-label="Mã đơn hàng" required><button class="button">Tra cứu <span>→</span></button></form><div id="track-result" class="track-result"></div><div class="track-privacy">Thông tin công khai chỉ gồm mã đơn, trạng thái và mốc tiến độ. Số điện thoại, địa chỉ chi tiết, bằng chứng giao nhận và lịch sử tiền không được hiển thị.</div></div></section><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Một hành trình rõ ràng</h2><div class="panel-subtitle">Từ bưu cục gửi đến người nhận</div></div></div><div class="activity"><div class="activity-row"><div class="activity-symbol">↓</div><div><div class="activity-name">Tiếp nhận kiện</div><div class="activity-detail">Kiểm tra và cân đo tại bưu cục gửi</div></div></div><div class="activity-row"><div class="activity-symbol">⌁</div><div><div class="activity-name">Trung chuyển</div><div class="activity-detail">Cập nhật qua điểm khai thác</div></div></div><div class="activity-row"><div class="activity-symbol">↗</div><div><div class="activity-name">Giao hàng</div><div class="activity-detail">Giao tận tay người nhận</div></div></div></div></section></div>`;
+      }
+      function render() {
+        document.getElementById("crumb-title").textContent =
+          viewTitles[currentView];
+        document
+          .querySelectorAll(".nav-item[data-view]")
+          .forEach((button) =>
+            button.classList.toggle(
+              "active",
+              button.dataset.view === currentView,
+            ),
+          );
+        document.getElementById("app").innerHTML =
+          currentView === "overview"
+            ? overview()
+            : currentView === "tracking"
+              ? trackingPage()
+              : operationsPage(currentView);
+        document.getElementById("sidebar").classList.remove("open");
+      }
+      function notify(message) {
+        document.querySelector(".toast")?.remove();
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+        document.body.append(toast);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.remove(), 3200);
+      }
+      function modal(title, description, body, submitLabel, onSubmit) {
+        const root = document.getElementById("overlay-root");
+        root.innerHTML = `<div class="modal-backdrop" data-action="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><h2 id="modal-title">${title}</h2><p class="modal-desc">${description}</p></div><button class="close-button" data-action="close-modal" aria-label="Đóng">×</button></div>${body}<div class="modal-actions"><button class="button secondary" data-action="close-modal">Hủy</button><button class="button" id="modal-submit">${submitLabel}</button></div></section></div>`;
+        root
+          .querySelector(".modal-backdrop")
+          .addEventListener("click", (event) => {
+            if (event.target === event.currentTarget) closeModal();
+          });
+        root
+          .querySelector("[data-action=close-modal]")
+          .addEventListener("click", closeModal);
+        root
+          .querySelector("#modal-submit")
+          .addEventListener("click", () =>
+            onSubmit(root.querySelector(".modal")),
+          );
+        root.querySelector("input,select,textarea")?.focus();
+      }
+      function closeModal() {
+        document.getElementById("overlay-root").innerHTML = "";
+      }
+      function newOrderModal() {
+        modal(
+          "Tạo đơn vận chuyển",
+          "Đơn mới ở trạng thái Chờ tiếp nhận. Chưa ghi nhận đã thu cước.",
+          `<form class="form-grid" id="new-order-form"><div class="form-field"><label for="sender">Tên người gửi</label><input class="field" id="sender" name="sender" required></div><div class="form-field"><label for="receiver">Tên người nhận</label><input class="field" id="receiver" name="receiver" required></div><div class="form-field"><label for="phone">Số điện thoại người nhận</label><input class="field" id="phone" name="phone" inputmode="tel" required></div><div class="form-field"><label for="destination">Quận giao hàng</label><select class="field" id="destination" name="destination"><option>Ba Đình</option><option>Cầu Giấy</option><option>Đống Đa</option><option>Hai Bà Trưng</option><option>Long Biên</option><option>Tây Hồ</option></select></div><div class="form-field"><label for="cod">Tiền thu hộ (VND)</label><input class="field" id="cod" name="cod" type="number" min="0" step="1000" value="0"></div><div class="form-field"><label for="origin">Bưu cục gửi</label><select class="field" id="origin" name="origin"><option>Cầu Giấy</option><option>Đống Đa</option><option>Ba Đình</option></select></div><div class="form-field full"><label for="address">Địa chỉ giao hàng</label><input class="field" id="address" name="address" placeholder="Số nhà, tên đường, phường" required></div></form>`,
+          "Tạo đơn",
+          (dialog) => {
+            const form = dialog.querySelector("#new-order-form");
+            if (!form.reportValidity()) return;
+            const data = Object.fromEntries(new FormData(form));
+            const id = `DK-20261207-${String(Math.floor(1000 + Math.random() * 8999))}`;
+            orders.unshift({
+              id,
+              sender: data.sender,
+              receiver: data.receiver,
+              phone: data.phone,
+              origin: data.origin,
+              destination: data.destination,
+              status: "Chờ tiếp nhận",
+              amount: 0,
+              fee: 30000,
+              cod: Number(data.cod) || 0,
+              driver: "—",
+              created: "07/12/2026 11:24",
+              address: data.address,
+              events: [
+                {
+                  title: "Đơn hàng đã được tạo",
+                  place: "Trực tuyến",
+                  time: "07/12/2026 · 11:24",
+                },
+              ],
+            });
+            persist();
+            closeModal();
+            render();
+            notify(`Đã tạo đơn ${id}. Đơn đang chờ tiếp nhận.`);
+          },
+        );
+      }
+      function getOrder(id) {
+        return orders.find((order) => order.id === id);
+      }
+      function detailModal(order, isPublic = false) {
+        const events = (order.events || [])
+          .map(
+            (event) =>
+              `<div class="timeline-item"><div class="timeline-title">${esc(event.title)}</div><div class="timeline-meta">${esc(event.time)} · ${esc(event.place)}</div></div>`,
+          )
+          .join("");
+        const body = `<div class="detail-grid"><div><div class="detail-label">Mã đơn</div><div class="detail-value">${esc(order.id)}</div></div><div><div class="detail-label">Trạng thái</div><div class="detail-value">${statusTag(order.status)}</div></div><div><div class="detail-label">Người gửi</div><div class="detail-value">${esc(order.sender)}</div></div><div><div class="detail-label">Người nhận</div><div class="detail-value">${esc(order.receiver)}</div></div>${isPublic ? "" : `<div><div class="detail-label">Hành trình</div><div class="detail-value">${esc(order.origin)} → ${esc(order.destination)}</div></div><div><div class="detail-label">Tài xế phụ trách</div><div class="detail-value">${esc(order.driver)}</div></div><div><div class="detail-label">Cước vận chuyển</div><div class="detail-value">${vnd(order.fee)}</div></div><div><div class="detail-label">Tiền COD</div><div class="detail-value">${vnd(order.cod)}</div></div>`}</div><div class="timeline">${events || `<div class="timeline-item"><div class="timeline-title">Đơn hàng đã được tạo</div><div class="timeline-meta">${esc(order.created)}</div></div>`}</div>`;
+        modal(
+          isPublic ? "Hành trình đơn hàng" : `Chi tiết ${esc(order.id)}`,
+          isPublic
+            ? "Thông tin tiến độ công khai"
+            : "Trạng thái vận chuyển và thông tin đơn hàng",
+          body,
+          "Đóng",
+          closeModal,
+        );
+      }
+      function actionForOrder(action, order) {
+        if (!order) {
+          notify("Chưa có đơn phù hợp để thực hiện thao tác.");
+          return;
+        }
+        if (action === "intake") {
+          if (order.status !== "Chờ tiếp nhận") {
+            notify("Chỉ tiếp nhận đơn đang ở trạng thái Chờ tiếp nhận.");
+            return;
+          }
+          modal(
+            `Tiếp nhận ${esc(order.id)}`,
+            "Xác nhận kiện, cân đo và ghi nhận cước thực thu.",
+            `<div class="form-grid"><div class="form-field"><label for="actual-fee">Cước đã thu (VND)</label><input class="field" id="actual-fee" type="number" min="0" value="${order.fee}" required></div><div class="form-field"><label for="weight">Khối lượng thực tế (kg)</label><input class="field" id="weight" type="number" min="0.1" step="0.1" value="1.2" required></div><div class="form-field full"><label for="intake-note">Ghi chú tiếp nhận</label><input class="field" id="intake-note" value="Kiện nguyên vẹn, thông tin khớp"></div></div>`,
+            "Xác nhận tiếp nhận",
+            (dialog) => {
+              const fee = Number(dialog.querySelector("#actual-fee").value);
+              if (!Number.isFinite(fee) || fee < 0) return;
+              updateOrder(
+                order,
+                "Đã tiếp nhận",
+                `Đã tiếp nhận kiện và thu cước ${vnd(fee)}`,
+                order.origin,
+                { amount: fee },
+              );
+              closeModal();
+              notify("Đã ghi nhận tiếp nhận và tiền cước thực thu.");
+            },
+          );
+        } else if (action === "delivery") {
+          modal(
+            `Kết quả giao · ${esc(order.id)}`,
+            "Ghi nhận kết quả thực tế; không tự ghi thành công khi chưa xác nhận.",
+            `<div class="form-grid"><div class="form-field"><label for="delivery-result">Kết quả</label><select class="field" id="delivery-result"><option>Giao thành công</option><option>Giao thất bại</option></select></div><div class="form-field"><label for="cod-collected">COD thực thu (VND)</label><input class="field" id="cod-collected" type="number" min="0" value="${order.cod}"></div><div class="form-field full"><label for="delivery-note">Người nhận / lý do</label><input class="field" id="delivery-note" required placeholder="Tên người nhận hoặc lý do giao thất bại"></div></div>`,
+            "Lưu kết quả",
+            (dialog) => {
+              const result = dialog.querySelector("#delivery-result").value;
+              const note = dialog.querySelector("#delivery-note").value.trim();
+              if (!note) {
+                dialog.querySelector("#delivery-note").reportValidity();
+                return;
+              }
+              if (
+                result === "Giao thành công" &&
+                Number(dialog.querySelector("#cod-collected").value) < order.cod
+              ) {
+                notify("COD thực thu chưa đủ. Hãy ghi nhận kết quả phù hợp.");
+                return;
+              }
+              updateOrder(
+                order,
+                result,
+                result === "Giao thành công"
+                  ? `Giao thành công · Người nhận ${note}`
+                  : `Giao thất bại · ${note}`,
+                order.destination,
+              );
+              closeModal();
+              notify("Đã lưu kết quả và mốc hành trình.");
+            },
+          );
+        } else if (action === "return") {
+          if (order.status !== "Chờ hoàn") {
+            notify("Chỉ tổ chức hoàn với đơn đang Chờ hoàn.");
+            return;
+          }
+          updateOrder(
+            order,
+            "Đang hoàn",
+            "Đã tổ chức hoàn hàng về người gửi",
+            order.destination,
+          );
+          notify("Nhiệm vụ hoàn đã được khởi tạo.");
+        } else if (action === "complete-return") {
+          modal(
+            `Xác nhận hoàn · ${esc(order.id)}`,
+            "Chỉ ghi hoàn tất khi đã trả kiện cho người nhận hoàn hợp lệ.",
+            `<div class="form-field"><label for="return-recipient">Người nhận hoàn</label><input class="field" id="return-recipient" required placeholder="Họ tên người nhận kiện"></div>`,
+            "Xác nhận đã hoàn",
+            (dialog) => {
+              const name = dialog
+                .querySelector("#return-recipient")
+                .value.trim();
+              if (!name) return;
+              updateOrder(
+                order,
+                "Đã hoàn",
+                `Đã trả kiện cho ${name}`,
+                order.origin,
+              );
+              closeModal();
+              notify("Đã xác nhận hoàn hàng.");
+            },
+          );
+        } else if (action === "detail") detailModal(order);
+      }
+      function updateOrder(order, status, title, place, extra = {}) {
+        order.status = status;
+        Object.assign(order, extra);
+        order.events.unshift({ title, place, time: "07/12/2026 · 11:24" });
+        persist();
+        render();
+      }
+      function reconciliationModal() {
+        const order = orders.find(
+          (item) =>
+            item.status === "Giao thành công" &&
+            item.cod > 0 &&
+            !item.reconciled,
+        );
+        if (!order) {
+          notify("Không có khoản COD mới cần đối chiếu.");
+          return;
+        }
+        modal(
+          `Đối chiếu COD · ${esc(order.id)}`,
+          "Chỉ xác nhận khớp khi thực thu và thực nộp cùng khớp số phải thu.",
+          `<div class="detail-grid"><div><div class="detail-label">Số phải thu</div><div class="detail-value">${vnd(order.cod)}</div></div><div><div class="detail-label">Người gửi</div><div class="detail-value">${esc(order.sender)}</div></div></div><div class="form-grid" style="margin-top:14px"><div class="form-field"><label for="actual-collected">Tiền thực thu (VND)</label><input class="field" id="actual-collected" type="number" min="0" value="${order.cod}" required></div><div class="form-field"><label for="actual-deposited">Tiền đã nộp (VND)</label><input class="field" id="actual-deposited" type="number" min="0" value="${order.cod}" required></div></div>`,
+          "Xác nhận khớp",
+          (dialog) => {
+            const collected = Number(
+              dialog.querySelector("#actual-collected").value,
+            );
+            const deposited = Number(
+              dialog.querySelector("#actual-deposited").value,
+            );
+            if (collected !== order.cod || deposited !== collected) {
+              notify(
+                "Có chênh lệch phải thu/thực thu hoặc thực thu/đã nộp. Khoản được giữ Chờ xác minh.",
+              );
+              return;
+            }
+            order.reconciled = true;
+            order.financialEvents = [
+              { title: "Đối chiếu khớp", time: "07/12/2026 · 11:24" },
+              ...(order.financialEvents || []),
+            ];
+            persist();
+            closeModal();
+            render();
+            notify(
+              "Đã xác nhận đối chiếu khớp. Khoản COD đủ điều kiện lập bảng.",
+            );
+          },
+        );
+      }
+      function codBatchModal() {
+        const eligible = orders.filter(
+          (order) =>
+            order.status === "Giao thành công" &&
+            order.cod > 0 &&
+            order.reconciled &&
+            !order.batchId &&
+            !order.paid,
+        );
+        if (!eligible.length) {
+          notify(
+            "Chỉ lập bảng cho khoản COD giao thành công, đã đối chiếu khớp và chưa trả.",
+          );
+          return;
+        }
+        const senders = [...new Set(eligible.map((order) => order.sender))];
+        modal(
+          "Lập bảng COD",
+          "Lập bảng không đồng nghĩa với việc tiền đã được trả.",
+          `<div class="form-field"><label for="batch-sender">Người gửi</label><select class="field" id="batch-sender">${senders.map((sender) => `<option>${esc(sender)}</option>`).join("")}</select></div><div class="notice">Khoản đưa vào bảng phải giao thành công, thu đủ, nộp đủ và đã đối chiếu khớp.</div>`,
+          "Tạo bảng chờ trả",
+          (dialog) => {
+            const sender = dialog.querySelector("#batch-sender").value;
+            const selected = eligible.filter(
+              (order) => order.sender === sender,
+            );
+            if (!selected.length) return;
+            const batchId = `COD-${Date.now().toString().slice(-8)}`;
+            selected.forEach((order) => {
+              order.batchId = batchId;
+              order.financialEvents = [
+                {
+                  title: `Đưa vào bảng ${batchId} · Chờ trả`,
+                  time: "07/12/2026 · 11:24",
+                },
+                ...(order.financialEvents || []),
+              ];
+            });
+            persist();
+            closeModal();
+            render();
+            notify(
+              `Đã lập ${batchId} với ${selected.length} khoản. Trạng thái: Chờ trả.`,
+            );
+          },
+        );
+      }
+      function codPayoutModal() {
+        const batches = [
+          ...new Set(
+            orders
+              .filter((order) => order.batchId && !order.paid)
+              .map((order) => order.batchId),
+          ),
+        ];
+        if (!batches.length) {
+          notify("Chưa có bảng COD nào đang Chờ trả.");
+          return;
+        }
+        modal(
+          "Ghi nhận trả COD",
+          "Chỉ ghi nhận kết quả và chứng từ; không tự chuyển tiền.",
+          `<div class="form-grid"><div class="form-field full"><label for="payout-batch">Bảng COD</label><select class="field" id="payout-batch">${batches.map((batch) => `<option>${esc(batch)}</option>`).join("")}</select></div><div class="form-field"><label for="payout-account">Tài khoản nhận</label><input class="field" id="payout-account" required placeholder="Số tài khoản / tên ngân hàng"></div><div class="form-field"><label for="payout-proof">Mã chứng từ</label><input class="field" id="payout-proof" required placeholder="Mã giao dịch hoặc chứng từ"></div></div>`,
+          "Xác nhận đã trả",
+          (dialog) => {
+            const batchId = dialog.querySelector("#payout-batch").value;
+            const account = dialog
+              .querySelector("#payout-account")
+              .value.trim();
+            const proof = dialog.querySelector("#payout-proof").value.trim();
+            if (!account || !proof) {
+              dialog.querySelector("#payout-account").reportValidity();
+              return;
+            }
+            orders
+              .filter((order) => order.batchId === batchId && !order.paid)
+              .forEach((order) => {
+                order.paid = true;
+                order.financialEvents = [
+                  {
+                    title: `Đã ghi nhận trả COD · ${proof} · ${account}`,
+                    time: "07/12/2026 · 11:24",
+                  },
+                  ...(order.financialEvents || []),
+                ];
+              });
+            persist();
+            closeModal();
+            render();
+            notify(`Đã lưu kết quả trả COD cho ${batchId}.`);
+          },
+        );
+      }
+      function assignModal() {
+        const candidates = orders.filter((order) =>
+          ["Đã tiếp nhận", "Đang trung chuyển", "Chờ giao"].includes(
+            order.status,
+          ),
+        );
+        if (!candidates.length) {
+          notify("Hiện không có kiện chờ phân công.");
+          return;
+        }
+        modal(
+          "Phân công tài xế",
+          "Chọn kiện và tài xế đang sẵn sàng nhận nhiệm vụ.",
+          `<div class="form-grid"><div class="form-field full"><label for="assign-order">Đơn hàng</label><select class="field" id="assign-order">${candidates.map((order) => `<option value="${esc(order.id)}">${esc(order.id)} · ${esc(order.destination)}</option>`).join("")}</select></div><div class="form-field full"><label for="assign-driver">Tài xế</label><select class="field" id="assign-driver"><option>Nguyễn Văn Nam</option><option>Lê Quốc Bảo</option><option>Đỗ Mạnh Cường</option></select></div></div>`,
+          "Lưu phân công",
+          (dialog) => {
+            const order = getOrder(dialog.querySelector("#assign-order").value);
+            const driver = dialog.querySelector("#assign-driver").value;
+            if (!order) return;
+            order.driver = driver;
+            updateOrder(
+              order,
+              "Chờ giao",
+              `Đã phân công tài xế ${driver}`,
+              order.origin,
+            );
+            closeModal();
+            notify("Đã ghi nhận phân công tài xế.");
+          },
+        );
+      }
+      function publicTrack(code) {
+        const order = getOrder(code.trim().toUpperCase());
+        const result = document.getElementById("track-result");
+        if (!result) return;
+        if (!order) {
+          result.innerHTML = `<div class="notice" role="status">Không tìm thấy đơn hàng. Vui lòng kiểm tra lại mã đơn.</div>`;
+          return;
+        }
+        result.innerHTML = `<div class="track-hero"><div class="track-code">${esc(order.id)}</div><h2>${esc(order.status)}</h2>${statusTag(order.status)}</div><div class="timeline">${(order.events || []).map((event) => `<div class="timeline-item"><div class="timeline-title">${esc(event.title)}</div><div class="timeline-meta">${esc(event.time)} · ${esc(event.place)}</div></div>`).join("")}</div>`;
+      }
+      document.addEventListener("click", (event) => {
+        const viewButton = event.target.closest("[data-view]");
+        if (viewButton) {
+          currentView = viewButton.dataset.view;
+          render();
+          return;
+        }
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const action = button.dataset.action;
+        if (action === "new-order") newOrderModal();
+        else if (action === "assign") assignModal();
+        else if (action === "intake")
+          actionForOrder(
+            "intake",
+            orders.find((order) => order.status === "Chờ tiếp nhận"),
+          );
+        else if (action === "delivery")
+          actionForOrder(
+            "delivery",
+            orders.find((order) => order.status === "Đang giao"),
+          );
+        else if (action === "return")
+          actionForOrder(
+            "return",
+            orders.find((order) => order.status === "Chờ hoàn"),
+          );
+        else if (action === "complete-return")
+          actionForOrder(
+            "complete-return",
+            orders.find((order) => order.status === "Đang hoàn"),
+          );
+        else if (action === "detail")
+          actionForOrder("detail", getOrder(button.dataset.id));
+        else if (action === "reconcile") reconciliationModal();
+        else if (action === "cod-batch") codBatchModal();
+        else if (action === "cod-payout") codPayoutModal();
+        else if (action === "close-modal") closeModal();
+        else if (action === "backdrop" && event.target === button) closeModal();
+      });
+      document.addEventListener("change", (event) => {
+        if (event.target.id === "status-filter") render();
+      });
+      document.addEventListener("submit", (event) => {
+        if (event.target.id === "track-form") {
+          event.preventDefault();
+          publicTrack(document.getElementById("track-code").value);
+        }
+      });
+      document
+        .getElementById("global-search")
+        .addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            document.getElementById("global-search-results").hidden = true;
+            event.currentTarget.setAttribute("aria-expanded", "false");
+            return;
+          }
+          if (event.key === "Enter") {
+            const query = event.currentTarget.value.trim();
+            if (!query) return;
+            if (currentView === "tracking") {
+              document.getElementById("track-code").value = query;
+              publicTrack(query);
+            } else {
+              document.getElementById("global-search-results").hidden = true;
+              event.currentTarget.setAttribute("aria-expanded", "false");
+              currentView = "orders";
+              render();
+            }
+          }
+        });
+      document
+        .getElementById("global-search")
+        .addEventListener("input", (event) => {
+          renderSearchResults(event.currentTarget.value);
+          if (currentView === "orders") render();
+        });
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".search-control")) {
+          const panel = document.getElementById("global-search-results");
+          const input = document.getElementById("global-search");
+          panel.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+        }
+      });
+      document
+        .getElementById("menu-toggle")
+        .addEventListener("click", () =>
+          document.getElementById("sidebar").classList.toggle("open"),
+        );
+      persist();
+      render();
+    </script>
+  </body>
+</html>
